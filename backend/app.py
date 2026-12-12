@@ -1,14 +1,15 @@
 import os
 import socket
 import psycopg2
-from psycopg2.extras import RealDictConnection
+from psycopg2.extras import RealDictCursor
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
 
 def get_db():
-    with open("/run/secrets/db_password") as f:
+    """Return a connection to the application database."""
+    with open("/run/secrets/db_password", encoding="utf-8") as f:
         password = f.read().strip()
 
     return psycopg2.connect(
@@ -21,6 +22,7 @@ def get_db():
 
 
 def init_db():
+    """Create the tasks table if it does not already exist."""
     conn = get_db()
     try:
         with conn:
@@ -40,6 +42,7 @@ def init_db():
 
 @app.get("/api/tasks")
 def get_tasks():
+    """Return all tasks ordered by most recently created identifier."""
     conn = get_db()
     try:
         with conn.cursor(
@@ -55,6 +58,7 @@ def get_tasks():
 
 @app.post("/api/tasks")
 def add_task():
+    """Create a task from a valid title in the request body."""
     data = request.get_json(silent=True) or {}
     title = data.get("title", "")
 
@@ -81,6 +85,7 @@ def add_task():
 
 @app.patch("/api/tasks/<int:task_id>")
 def update_task(task_id):
+    """Toggle the completion status of a task."""
     conn = get_db()
     try:
         with conn:
@@ -100,6 +105,7 @@ def update_task(task_id):
 
 @app.delete("/api/tasks/<int:task_id>")
 def delete_task(task_id):
+    """Delete a task by its identifier."""
     conn = get_db()
     try:
         with conn:
@@ -118,6 +124,7 @@ def delete_task(task_id):
 
 @app.get("/api/health")
 def health():
+    """Return the application's health and current instance."""
     try:
         conn = get_db()
         conn.close()
@@ -126,5 +133,5 @@ def health():
             status="healthy",
             instance=socket.gethostname()
         )
-    except Exception:
+    except (OSError, psycopg2.Error):
         return jsonify(status="unhealthy"), 503

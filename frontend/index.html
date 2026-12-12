@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>SwarmTask</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>SwarmTask</h1>
+        <p>Docker Swarm feladatkezelő</p>
+
+        <form id="taskForm">
+            <input id="taskInput"
+                   placeholder="Új feladat..."
+                   maxlength="255" required>
+            <button type="submit">Hozzáadás</button>
+        </form>
+
+        <p id="stats"></p>
+        <p id="error"></p>
+        <ul id="taskList"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
