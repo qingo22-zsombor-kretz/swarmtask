@@ -92,6 +92,7 @@ Privát image-eknél a deploy parancshoz add hozzá a `--with-registry-auth` kap
 | PATCH | `/api/tasks/<id>` | Kész állapot váltása |
 | DELETE | `/api/tasks/<id>` | Törlés |
 | GET | `/api/health` | Backend és DB ellenőrzése |
+
 ## Nyilvános elérés
 
 ```powershell
